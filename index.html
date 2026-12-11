@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX SPORT // Pro Atletika & Ekipirovka Do'koni</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-carbon: #0B0D10;
+            --bg-slate: #13171F;
+            --bg-card: #171C26;
+            --neon-lime: #CCFF00;
+            --sport-orange: #FF4D00;
+            --border-steel: rgba(255, 255, 255, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+            scrollbar-width: thin;
+            scrollbar-color: #CCFF00 #0B0D10;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0D10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #CCFF00, #FF4D00);
+            border-radius: 99px;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-carbon);
+            color: #F3F4F6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-image:
+                repeating-linear-gradient(
+                    -45deg,
+                    rgba(255, 255, 255, 0.015) 0px,
+                    rgba(255, 255, 255, 0.015) 2px,
+                    transparent 2px,
+                    transparent 18px
+                );
+        }
+
+        .font-kinetic {
+            font-family: 'Chakra Petch', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        .font-mono-sport {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Scrolling Promo Ticker */
+        @keyframes tickerMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: tickerMarquee 26s linear infinite;
+        }
+        .ticker-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Kinetic Diagonal Buttons & Cards */
+        .btn-lime {
+            background: #CCFF00;
+            color: #0B0D10;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+            box-shadow: 0 6px 20px rgba(204, 255, 0, 0.28);
+        }
+        .btn-lime:hover {
+            background: #D9FF33;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(204, 255, 0, 0.45);
+        }
+        .btn-lime:active {
+            transform: scale(0.97);
+        }
+
+        .btn-orange {
+            background: linear-gradient(135deg, #FF4D00, #FF7700);
+            color: #FFFFFF;
+            font-family: 'Chakra Petch', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            transition: all 0.22s ease;
+            box-shadow: 0 6px 20px rgba(255, 77, 0, 0.32);
+        }
+        .btn-orange:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(255, 77, 0, 0.5);
+        }
+
+        .metallic-card {
+            background: linear-gradient(165deg, #1A202C 0%, #12161E 100%);
+            border: 1px solid var(--border-steel);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.3s ease;
+        }
+        .metallic-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(204, 255, 0, 0.55);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 24px rgba(204, 255, 0, 0.1);
+        }
+
+        .cat-pill.active {
+            background: #CCFF00;
+            color: #0B0D10;
+            border-color: #CCFF00;
+            box-shadow: 0 0 18px rgba(204, 255, 0, 0.35);
+        }
+
+        .size-pill.active {
+            background: #FF4D00;
+            color: #FFFFFF;
+            border-color: #FF4D00;
+        }
+
+        /* Custom Range Slider */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #232A38;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: #CCFF00;
+            border: 2px solid #0B0D10;
+            box-shadow: 0 0 10px rgba(204, 255, 0, 0.8);
+            cursor: pointer;
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-pop {
+            animation: popIn 0.28s ease-out forwards;
+        }
+
+        @media print {
+            body * { visibility: hidden; }
+            #receipt-printable, #receipt-printable * { visibility: visible; }
+            #receipt-printable {
+                position: fixed;
+                inset: 0;
+                background: #FFFFFF !important;
+                color: #0B0D10 !important;
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+<body class="selection:bg-[#CCFF00] selection:text-[#0B0D10]">
+
+    <!-- 1. TOP KINETIC PROMO TICKER -->
+    <div class="bg-[#CCFF00] text-[#0B0D10] py-1.5 overflow-hidden border-b border-black/20 font-kinetic font-bold text-xs tracking-wider uppercase">
+        <div class="ticker-track">
+            <span class="mx-6">⚡ YANGI MAVSUM: 500 000 SO'MDAN YUQORI XARIDLARGA BEPUL YETKAZIB BERISH • PROMOKOD: APEX20 (-20%)</span>
+            <span class="mx-6">🔥 100% ORIGINAL PRO ATLETIKA VA EKIPIROVKA • TOSHKENT BO'YLAB 2 SOATDA YETKAZIB BERISH</span>
+            <span class="mx-6">⚡ YANGI MAVSUM: 500 000 SO'MDAN YUQORI XARIDLARGA BEPUL YETKAZIB BERISH • PROMOKOD: APEX20 (-20%)</span>
+            <span class="mx-6">🔥 100% ORIGINAL PRO ATLETIKA VA EKIPIROVKA • TOSHKENT BO'YLAB 2 SOATDA YETKAZIB BERISH</span>
+        </div>
+    </div>
+
+    <!-- STICKY NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-[#0B0D10]/90 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex items-center justify-between gap-3">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#CCFF00] to-[#FF4D00] p-[2px] transform -skew-x-6 group-hover:skew-x-0 transition">
+                    <div class="w-full h-full bg-[#0B0D10] rounded-[10px] flex items-center justify-center">
+                        <svg class="w-6 h-6 text-[#CCFF00]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-kinetic font-bold italic text-xl sm:text-2xl tracking-tight leading-none text-white">
+                        APEX <span class="text-[#CCFF00]">SPORT</span>
+                    </div>
+                    <div class="text-[9px] uppercase tracking-[0.22em] text-slate-400 mt-0.5">Pro Atletika & Ekipirovka</div>
+                </div>
+            </a>
+
+            <!-- Live Search Bar (Desktop) -->
+            <div class="hidden md:flex items-center flex-1 max-w-md mx-4">
+                <div class="relative w-full">
+                    <input id="global-search" type="text" oninput="filterProducts()"
+                        placeholder="Krossovka, futbol to'pi, gantel yoki brend qidiring..."
+                        class="w-full pl-10 pr-4 py-2 rounded-xl bg-[#13171F] border border-white/10 focus:border-[#CCFF00] text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none transition">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2">
+                <!-- Optional Sporty Audio Toggle (Muted by default) -->
+                <button id="sfx-btn" onclick="toggleSfx()" title="Sport interfeys ovoz effektlari"
+                    class="px-2.5 py-2 rounded-xl bg-[#13171F] border border-white/10 hover:border-[#CCFF00] text-xs text-slate-300 flex items-center gap-1 transition">
+                    <span id="sfx-icon">🔇</span>
+                    <span class="hidden xl:inline text-[11px]" id="sfx-label">Ovoz: O'chiq</span>
+                </button>
+
+                <!-- Compare Modal Trigger -->
+                <button onclick="openCompareModal()" title="Mahsulotlarni taqqoslash"
+                    class="relative px-2.5 py-2 rounded-xl bg-[#13171F] border border-white/10 hover:border-[#FF4D00] text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
+                    <span>⚖️</span>
+                    <span class="hidden lg:inline">Taqqoslash</span>
+                    <span id="compare-badge" class="px-1.5 py-0.5 rounded-full bg-[#FF4D00] text-white font-mono-sport text-[10px] font-bold">0</span>
+                </button>
+
+                <!-- Favorites Drawer Trigger -->
+                <button onclick="openFavoritesModal()" title="Sevimli mahsulotlar"
+                    class="relative px-2.5 py-2 rounded-xl bg-[#13171F] border border-white/10 hover:border-rose-500 text-xs font-medium text-slate-200 flex items-center gap-1.5 transition">
+                    <span class="text-rose-500">♥</span>
+                    <span class="hidden lg:inline">Sevimlilar</span>
+                    <span id="fav-badge" class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white font-mono-sport text-[10px] font-bold">0</span>
+                </button>
+
+                <!-- Shopping Cart Drawer Trigger -->
+                <button onclick="openCartDrawer()"
+                    class="px-3.5 py-2 rounded-xl btn-lime text-xs sm:text-sm flex items-center gap-2">
+                    <span>🛒</span>
+                    <span class="hidden sm:inline">Savat</span>
+                    <span id="cart-badge" class="px-1.5 py-0.5 rounded-full bg-[#0B0D10] text-[#CCFF00] font-mono-sport text-[11px] font-bold">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. KINETIC HERO SECTION -->
+    <section class="relative overflow-hidden pt-6 pb-12 sm:pt-10 sm:pb-16 border-b border-white/10">
+        <!-- Decorative Diagonal Glow Strips -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#CCFF00]/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-32 -left-24 w-80 h-80 bg-[#FF4D00]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+                <!-- Left Kinetic Headline & CTA -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF4D00]/15 border border-[#FF4D00]/40 text-[#FF4D00] font-kinetic font-bold text-xs uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-[#FF4D00] animate-ping"></span>
+                        <span>2026 PRO KOLLEKSIYA • O'ZBEKISTON</span>
+                    </div>
+
+                    <h1 class="font-kinetic font-bold italic text-4xl sm:text-5xl lg:text-6xl uppercase leading-[1.06] text-white">
+                        CHEKSIZ TEZLIK VA <br>
+                        <span class="text-[#CCFF00]">MUTLAQ G'ALABA</span> EKIPIROVKASI
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-slate-300 max-w-xl leading-relaxed">
+                        Professional sportchilar va faol hayot tarzi ishqibozlari uchun eng so'nggi avlod yugurish krossovkalari, futbol anjomlari, zal trenajyorlari va aqlli sport gadjetlari.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-1">
+                        <a href="#catalog-section" class="px-6 py-3.5 rounded-xl btn-lime text-sm flex items-center gap-2">
+                            <span>Katalogni Ko'rish</span>
+                            <span>→</span>
+                        </a>
+                        <a href="#smart-kit-section" class="px-6 py-3.5 rounded-xl btn-orange text-sm flex items-center gap-2">
+                            <span>⚡ O'lcham va Ekipirovka Tanlash</span>
+                        </a>
+                    </div>
+
+                    <!-- High-Impact Stats Bar -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 max-w-xl">
+                        <div class="metallic-card rounded-2xl p-3.5">
+                            <div class="font-kinetic font-bold text-xl sm:text-2xl text-[#CCFF00]">120+</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Pro Brendlar</div>
+                        </div>
+                        <div class="metallic-card rounded-2xl p-3.5">
+                            <div class="font-kinetic font-bold text-xl sm:text-2xl text-[#FF4D00]">24/7</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Tezkor Yetkazib Berish</div>
+                        </div>
+                        <div class="metallic-card rounded-2xl p-3.5">
+                            <div class="font-kinetic font-bold text-xl sm:text-2xl text-[#CCFF00]">100%</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">Original Kafolat</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Custom Dynamic SVG Athletic Showcase -->
+                <div class="lg:col-span-5">
+                    <div class="metallic-card rounded-3xl p-5 sm:p-6 relative overflow-hidden border border-[#CCFF00]/30 shadow-2xl">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="px-3 py-1 rounded-full bg-[#CCFF00] text-[#0B0D10] font-kinetic font-bold text-xs uppercase">
+                                FLAGMAN MODEL • -20%
+                            </span>
+                            <span class="font-mono-sport text-xs text-slate-400">VAZNI: 184 GR</span>
+                        </div>
+
+                        <!-- Dynamic Hero Vector Artwork -->
+                        <div class="py-4 flex items-center justify-center relative">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-[#CCFF00]/15 via-transparent to-[#FF4D00]/15 rounded-2xl"></div>
+                            <svg class="w-full max-w-sm h-52 drop-shadow-[0_18px_24px_rgba(204,255,0,0.22)]" viewBox="0 0 360 200" fill="none">
+                                <!-- Speed Motion Lines -->
+                                <path d="M15 55 H95" stroke="#CCFF00" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 8"/>
+                                <path d="M5 85 H75" stroke="#FF4D00" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M25 115 H85" stroke="#CCFF00" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+                                <!-- Carbon Pro Running Shoe Silhouette -->
+                                <path d="M68 136 C85 138, 128 140, 178 138 C235 136, 295 144, 326 134 C338 130, 340 116, 324 109 C292 96, 254 88, 224 62 C208 48, 194 45, 182 56 C168 70, 145 76, 122 68 C108 63, 95 75, 86 95 C77 114, 58 122, 68 136 Z"
+                                    fill="#1E2533" stroke="#CCFF00" stroke-width="3"/>
+                                <!-- Aerodynamic Sole -->
+                                <path d="M62 138 C110 155, 225 158, 330 142 C338 140, 340 132, 328 132 C265 142, 145 142, 66 132 C58 131, 56 136, 62 138 Z"
+                                    fill="#CCFF00"/>
+                                <!-- Carbon Plate Stripe -->
+                                <path d="M95 142 Q205 148 315 138" stroke="#FF4D00" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Dynamic Side Swoosh / Bolt -->
+                                <path d="M135 112 L195 92 L185 106 L255 96 L180 124 L192 110 Z" fill="#FF4D00"/>
+                                <!-- Laces -->
+                                <line x1="175" y1="64" x2="195" y2="72" stroke="#CCFF00" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="163" y1="73" x2="184" y2="81" stroke="#CCFF00" stroke-width="3" stroke-linecap="round"/>
+                                <line x1="150" y1="81" x2="171" y2="89" stroke="#CCFF00" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="flex items-end justify-between gap-3 pt-2 border-t border-white/10">
+                            <div>
+                                <div class="text-xs text-[#FF4D00] font-bold uppercase">Nike ZoomX Carbon Pro</div>
+                                <h3 class="font-kinetic font-bold text-xl text-white">AeroVolt Marafon Krossovkasi</h3>
+                                <div class="font-mono-sport font-bold text-lg text-[#CCFF00] mt-1">1 290 000 so'm</div>
+                            </div>
+                            <button onclick="addToCart(1)" class="px-4 py-2.5 rounded-xl btn-lime text-xs shrink-0">
+                                + Savatga
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. INTERACTIVE SPORT CATEGORY PILLS, FILTERS & PRODUCT CATALOG -->
+    <section id="catalog-section" class="py-10 sm:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+            <!-- Section Title & Mobile Search -->
+            <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+                <div>
+                    <span class="text-xs font-kinetic font-bold uppercase tracking-widest text-[#FF4D00]">Professional Ekipirovka</span>
+                    <h2 class="font-kinetic font-bold italic text-3xl sm:text-4xl uppercase text-white mt-0.5">
+                        Sport Mahsulotlari Katalogi <span id="catalog-count" class="text-base font-mono-sport text-slate-400 not-italic">(10 ta)</span>
+                    </h2>
+                </div>
+
+                <!-- Mobile Search Input -->
+                <div class="w-full md:hidden">
+                    <input id="mobile-search" type="text" oninput="syncMobileSearch(this.value)"
+                        placeholder="Mahsulot yoki brend qidiring..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-[#13171F] border border-white/10 focus:border-[#CCFF00] text-sm text-white focus:outline-none">
+                </div>
+            </div>
+
+            <!-- Interactive Category Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-5" id="category-pills">
+                <button onclick="selectCategory('Barchasi')" data-cat="Barchasi"
+                    class="cat-pill active shrink-0 px-4 py-2 rounded-xl bg-[#13171F] border border-white/10 font-kinetic font-bold text-xs uppercase transition">
+                    ⚡ Barchasi
+                </button>
+                <button onclick="selectCategory('Yugurish')" data-cat="Yugurish"
+                    class="cat-pill shrink-0 px-4 py-2 rounded-xl bg-[#13171F] border border-white/10 font-kinetic font-bold text-xs uppercase transition">
+                    👟 Yugurish
+                </button>
+                <button onclick="selectCategory('Futbol')" data-cat="Futbol"
+                    class="cat-pill shrink-0 px-4 py-2 rounded-xl bg-[#13171F] border border-white/10 font-kinetic font-bold text-xs uppercase transition">
+                    ⚽ Futbol
+                </button>
+                <button onclick="selectCategory('Fitnes & Zal')" data-cat="Fitnes & Zal"
+                    class="cat-pill shrink-0 px-4 py-2 rounded-xl bg-[#13171F] border border-white/10 font-kinetic font-bold text-xs uppercase transition">
+                    🏋️ Fitnes & Zal
+                </button>
+                <button onclick="selectCategory('Basketbol')" data-cat="Basketbol"
+                    class="cat-pill shrink-0 px-4 py-2 rounded-xl bg-[#13171F] border border-white/10 font-kinetic font-bold text-xs uppercase transition">
+                    🏀 Basketbol
+                </button>
+                <button onclick="selectCategory('Boks & Yakkakurash')" data-cat="Boks & Yakkakurash"
+                    class="cat-pill shrink-0 px-4 py-2 rounded-xl bg-[#13171F] border border-white/10 font-kinetic font-bold text-xs uppercase transition">
+                    🥊 Boks & Yakkakurash
+                </button>
+                <button onclick="selectCategory('Suv Sporti')" data-cat="Suv Sporti"
+                    class="cat-pill shrink-0 px-4 py-2 rounded-xl bg-[#13171F] border border-white/10 font-kinetic font-bold text-xs uppercase transition">
+                    🏊 Suv Sporti
+                </button>
+            </div>
+
+            <!-- Filter Bar: Brand, Max Price Slider & Sort -->
+            <div class="metallic-card rounded-2xl p-4 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-center">
+                <!-- Brand Filter -->
+                <div>
+                    <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Brend bo'yicha</label>
+                    <select id="brand-filter" onchange="filterProducts()"
+                        class="w-full px-3 py-2 rounded-xl bg-[#0B0D10] border border-white/10 focus:border-[#CCFF00] text-xs sm:text-sm text-white focus:outline-none">
+                        <option value="all">Barcha brendlar</option>
+                        <option value="Nike">Nike</option>
+                        <option value="Adidas">Adidas</option>
+                        <option value="Under Armour">Under Armour</option>
+                        <option value="Puma">Puma</option>
+                        <option value="Everlast">Everlast</option>
+                        <option value="Wilson">Wilson</option>
+                    </select>
+                </div>
+
+                <!-- Price Range Slider -->
+                <div class="lg:col-span-2">
+                    <div class="flex justify-between text-xs mb-1.5">
+                        <span class="text-slate-400 uppercase text-[11px]">Maksimal narx chegarasi:</span>
+                        <span id="price-slider-val" class="font-mono-sport font-bold text-[#CCFF00]">2 500 000 so'm</span>
+                    </div>
+                    <input id="price-slider" type="range" min="150000" max="2500000" step="50000" value="2500000" oninput="filterProducts()">
+                </div>
+
+                <!-- Sort & Reset -->
+                <div class="flex items-end gap-2">
+                    <div class="flex-1">
+                        <label class="block text-[11px] uppercase tracking-wider text-slate-400 mb-1">Saralash</label>
+                        <select id="sort-filter" onchange="filterProducts()"
+                            class="w-full px-3 py-2 rounded-xl bg-[#0B0D10] border border-white/10 focus:border-[#CCFF00] text-xs sm:text-sm text-white focus:outline-none">
+                            <option value="popular">Ommabop</option>
+                            <option value="price-asc">Arzonroq</option>
+                            <option value="price-desc">Qimmatroq</option>
+                            <option value="rating">Yuqori reyting</option>
+                        </select>
+                    </div>
+                    <button onclick="resetAllFilters()" title="Filtrlarni tozalash"
+                        class="px-3 py-2 rounded-xl bg-[#0B0D10] border border-white/15 hover:border-[#FF4D00] text-slate-300 text-sm transition">
+                        ↺
+                    </button>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SMART GEAR & SIZE CONFIGURATOR ("AQLLI EKIPIROVKA VA O'LCHAM TANLAGICH") -->
+    <section id="smart-kit-section" class="py-12 border-t border-white/10 bg-[#0E1117]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="metallic-card rounded-3xl p-6 sm:p-8 border border-[#FF4D00]/40 relative overflow-hidden">
+                <div class="max-w-2xl mb-6">
+                    <span class="text-xs font-kinetic font-bold uppercase tracking-widest text-[#CCFF00]">AI Pro-Fit Texnologiyasi</span>
+                    <h2 class="font-kinetic font-bold italic text-2xl sm:text-4xl uppercase text-white mt-1">
+                        Aqlli Ekipirovka va O'lcham Tanlagich
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+                        Sport turi, darajangiz va o'lchamlaringizni kiriting — tizim sizga aniq EU/US o'lchamingizni hisoblab, 3 ta eng mos professional ekipirovka to'plamini tuzib beradi.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Inputs Left -->
+                    <div class="lg:col-span-5 space-y-4 bg-[#0B0D10]/80 p-5 rounded-2xl border border-white/10">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">1. Sport Yo'nalishini Tanlang</label>
+                            <select id="kit-sport" onchange="generateSmartKit()"
+                                class="w-full px-3.5 py-2.5 rounded-xl bg-[#13171F] border border-white/15 focus:border-[#CCFF00] text-sm text-white focus:outline-none">
+                                <option value="Yugurish">🏃 Yugurish va Marafon</option>
+                                <option value="Fitnes & Zal">🏋️ Zal va Kuch Mashqlari</option>
+                                <option value="Futbol">⚽ Futbol</option>
+                                <option value="Boks & Yakkakurash">🥊 Boks va MMA</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1.5">2. Tajriba Darajangiz</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" onclick="setKitLevel('Boshlang\'ich', this)" class="kit-lvl-btn py-2 rounded-xl bg-[#13171F] border border-white/10 text-xs font-semibold">Boshlang'ich</button>
+                                <button type="button" onclick="setKitLevel('Havaskor', this)" class="kit-lvl-btn active py-2 rounded-xl bg-[#CCFF00] text-[#0B0D10] font-bold text-xs">Havaskor</button>
+                                <button type="button" onclick="setKitLevel('Professional', this)" class="kit-lvl-btn py-2 rounded-xl bg-[#13171F] border border-white/10 text-xs font-semibold">Professional</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5">
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Oyoq uz. (sm)</label>
+                                <input id="kit-foot" type="number" min="22" max="32" step="0.5" value="26.5" oninput="generateSmartKit()"
+                                    class="w-full px-3 py-2 rounded-xl bg-[#13171F] border border-white/15 text-sm font-mono-sport text-[#CCFF00] focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Bo'y (sm)</label>
+                                <input id="kit-height" type="number" min="140" max="215" value="178" oninput="generateSmartKit()"
+                                    class="w-full px-3 py-2 rounded-xl bg-[#13171F] border border-white/15 text-sm font-mono-sport text-white focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] text-slate-400 mb-1">Vazn (kg)</label>
+                                <input id="kit-weight" type="number" min="40" max="150" value="75" oninput="generateSmartKit()"
+                                    class="w-full px-3 py-2 rounded-xl bg-[#13171F] border border-white/15 text-sm font-mono-sport text-white focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Output Right -->
+                    <div class="lg:col-span-7 bg-[#0B0D10]/90 p-5 rounded-2xl border border-[#CCFF00]/30 space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+                            <div>
+                                <div class="text-[11px] uppercase tracking-wider text-slate-400">Sizning Aniq O'lchamlaringiz</div>
+                                <div id="kit-calculated-sizes" class="font-kinetic font-bold text-lg sm:text-xl text-[#CCFF00] mt-0.5">
+                                    Oyoq kiyim: 42 EU (9 US) • Kiyim: L
+                                </div>
+                            </div>
+                            <span id="kit-level-badge" class="px-3 py-1 rounded-full bg-[#FF4D00]/20 text-[#FF4D00] border border-[#FF4D00]/40 text-xs font-bold">
+                                Havaskor Daraja
+                            </span>
+                        </div>
+
+                        <div id="kit-recommended-items" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <!-- 3 tailored items populated by JS -->
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <div>
+                                <span class="text-xs text-slate-400">To'plam umumiy narxi (-10% bonus bilan):</span>
+                                <div id="kit-total-price" class="font-mono-sport font-bold text-xl text-white">0 so'm</div>
+                            </div>
+                            <button onclick="addRecommendedKitToCart()" class="px-5 py-3 rounded-xl btn-lime text-xs sm:text-sm">
+                                ⚡ To'plamni Savatga Qo'shish
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. DAILY WORKOUT HYDRATION & PROTEIN CALCULATOR -->
+    <section id="hydration-section" class="py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="metallic-card rounded-3xl p-6 sm:p-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="text-xs font-kinetic font-bold uppercase tracking-widest text-[#FF4D00]">Atlet Biometriyasi</span>
+                        <h2 class="font-kinetic font-bold italic text-2xl sm:text-3xl uppercase text-white">
+                            Kunlik Mashg'ulot, Suv va Oqsil Balansi Kalkulyatori
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-400">
+                            Mashg'ulot paytida maksimal natijaga erishish uchun tana vazningiz va mashq intensivligiga mos kunlik suv hamda oqsil (protein) me'yorini hisoblang.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span class="text-slate-300">Tana vazningiz:</span>
+                                    <span id="bio-weight-val" class="font-mono-sport font-bold text-[#CCFF00]">75 kg</span>
+                                </div>
+                                <input id="bio-weight" type="range" min="40" max="140" value="75" oninput="calculateAthleteBalance()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs mb-1.5">
+                                    <span class="text-slate-300">Kunlik mashg'ulot vaqti:</span>
+                                    <span id="bio-mins-val" class="font-mono-sport font-bold text-[#FF4D00]">60 daqiqa</span>
+                                </div>
+                                <input id="bio-mins" type="range" min="15" max="180" step="15" value="60" oninput="calculateAthleteBalance()">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1.5">Mashg'ulot maqsadi:</label>
+                            <select id="bio-goal" onchange="calculateAthleteBalance()"
+                                class="w-full sm:w-72 px-3.5 py-2 rounded-xl bg-[#0B0D10] border border-white/15 text-xs sm:text-sm text-white focus:outline-none">
+                                <option value="1.6">Mushak massasini oshirish</option>
+                                <option value="1.3" selected>Chidamlilik va kardio</option>
+                                <option value="1.8">Vazn tashlash va relyef</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="bg-[#0B0D10] border border-cyan-500/30 rounded-2xl p-4 text-center">
+                            <div class="text-2xl mb-1">💧</div>
+                            <div class="text-[11px] text-slate-400 uppercase">Kunlik Suv Me'yori</div>
+                            <div id="res-water" class="font-kinetic font-bold text-2xl text-cyan-400 mt-1">3.1 Litr</div>
+                            <div class="text-[10px] text-slate-500 mt-1">~12 stakan toza suv</div>
+                        </div>
+
+                        <div class="bg-[#0B0D10] border border-[#CCFF00]/35 rounded-2xl p-4 text-center">
+                            <div class="text-2xl mb-1">🥩</div>
+                            <div class="text-[11px] text-slate-400 uppercase">Kunlik Oqsil (Protein)</div>
+                            <div id="res-protein" class="font-kinetic font-bold text-2xl text-[#CCFF00] mt-1">115 gr</div>
+                            <div class="text-[10px] text-slate-500 mt-1">Tiklanish uchun me'yor</div>
+                        </div>
+
+                        <div class="bg-[#0B0D10] border border-[#FF4D00]/35 rounded-2xl p-4 text-center">
+                            <div class="text-2xl mb-1">🔥</div>
+                            <div class="text-[11px] text-slate-400 uppercase">Sarflangan Energiya</div>
+                            <div id="res-calories" class="font-kinetic font-bold text-2xl text-[#FF4D00] mt-1">540 kkal</div>
+                            <div class="text-[10px] text-slate-500 mt-1">1 mashg'ulot davomida</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-[#08090C] py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="font-kinetic font-bold italic text-lg text-white">APEX <span class="text-[#CCFF00]">SPORT</span></span>
+                <span>• Toshkent sh., Bunyodkor shoh ko'chasi, 42 (Sport Arena)</span>
+            </div>
+            <div class="font-mono-sport">
+                Call-markaz: +998 (71) 205-77-00 • © 2026 APEX SPORT Uzbekistan
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         MODAL 1: PRODUCT QUICK-VIEW MODAL
+         ========================================================================== -->
+    <div id="quick-view-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-5">
+        <div class="metallic-card rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 relative border border-[#CCFF00]/40 animate-pop">
+            <button onclick="closeQuickView()"
+                class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[#0B0D10] border border-white/15 hover:border-[#CCFF00] text-white flex items-center justify-center font-bold">
+                ✕
+            </button>
+            <div id="quick-view-body"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL 2: SIDE-BY-SIDE GEAR COMPARISON MODAL
+         ========================================================================== -->
+    <div id="compare-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-5">
+        <div class="metallic-card rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 relative border border-[#FF4D00]/40 animate-pop">
+            <div class="flex items-center justify-between mb-5">
+                <div>
+                    <span class="text-xs font-kinetic font-bold uppercase text-[#FF4D00]">Texnik Tahlil</span>
+                    <h3 class="font-kinetic font-bold italic text-2xl text-white">Ekipirovkalarni Taqqoslash (3 tagacha)</h3>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="clearCompare()" class="px-3 py-1.5 rounded-xl bg-[#0B0D10] border border-rose-500/40 text-rose-400 text-xs">Tozalash</button>
+                    <button onclick="closeCompareModal()" class="w-8 h-8 rounded-full bg-[#0B0D10] border border-white/15 text-white">✕</button>
+                </div>
+            </div>
+            <div id="compare-table-wrap" class="overflow-x-auto"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODAL 3: FAVORITES MODAL
+         ========================================================================== -->
+    <div id="favorites-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-5">
+        <div class="metallic-card rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-5 sm:p-7 relative border border-rose-500/40 animate-pop">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="font-kinetic font-bold italic text-2xl text-white">♥ Sevimli Sport Jihozlari</h3>
+                <button onclick="closeFavoritesModal()" class="w-8 h-8 rounded-full bg-[#0B0D10] border border-white/15 text-white">✕</button>
+            </div>
+            <div id="favorites-list-wrap" class="space-y-3"></div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         DRAWER: SLIDE-OUT SHOPPING CART & PROMO CODE
+         ========================================================================== -->
+    <div id="cart-backdrop" onclick="closeCartDrawer()" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md z-50 bg-[#12161E] border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
+            <div>
+                <h3 class="font-kinetic font-bold italic text-xl uppercase text-white">Xarid Savati</h3>
+                <p class="text-[11px] text-slate-400">500 000 so'mdan yuqori xaridlarga yetkazib berish bepul</p>
+            </div>
+            <button onclick="closeCartDrawer()" class="w-8 h-8 rounded-full bg-[#0B0D10] border border-white/15 text-white">✕</button>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+        <!-- Promo Code & Summary Footer -->
+        <div class="p-4 sm:p-5 border-t border-white/10 bg-[#0B0D10] space-y-3">
+            <!-- Promo Code Input -->
+            <div class="flex gap-2">
+                <input id="promo-input" type="text" placeholder="Promokod (masalan: APEX20)"
+                    class="flex-1 px-3 py-2 rounded-xl bg-[#13171F] border border-white/15 focus:border-[#CCFF00] text-xs font-mono-sport uppercase text-white focus:outline-none">
+                <button onclick="applyPromoCode()" class="px-3.5 py-2 rounded-xl bg-[#FF4D00] hover:bg-[#ff621f] text-white font-kinetic font-bold text-xs uppercase transition">
+                    Qo'llash
+                </button>
+            </div>
+
+            <div class="space-y-1 text-xs">
+                <div class="flex justify-between text-slate-400">
+                    <span>Mahsulotlar qiymati:</span>
+                    <span id="cart-subtotal" class="font-mono-sport text-white">0 so'm</span>
+                </div>
+                <div id="cart-discount-row" class="hidden justify-between text-[#CCFF00]">
+                    <span>Promokod chegirmasi (<span id="applied-promo-tag">APEX20</span>):</span>
+                    <span id="cart-discount-amount" class="font-mono-sport">-0 so'm</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                    <span>Yetkazib berish:</span>
+                    <span id="cart-delivery-fee" class="font-mono-sport text-emerald-400">Bepul</span>
+                </div>
+                <div class="flex justify-between text-base font-bold pt-2 border-t border-white/10">
+                    <span class="text-white">Jami to'lov:</span>
+                    <span id="cart-final-total" class="font-mono-sport text-[#CCFF00]">0 so'm</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-xl btn-lime text-sm">
+                Buyurtmani Rasmiylashtirish →
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==========================================================================
+         MODAL 4: CHECKOUT & OFFICIAL APEX SPORT RECEIPT
+         ========================================================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-3 sm:p-5">
+        <div class="metallic-card rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 relative border border-[#CCFF00]/40 animate-pop">
+            <button onclick="closeCheckoutModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#0B0D10] border border-white/15 text-white">✕</button>
+
+            <!-- Step 1: Order Form -->
+            <div id="order-form-step">
+                <span class="text-xs font-kinetic font-bold uppercase text-[#FF4D00]">Tezkor Buyurtma</span>
+                <h3 class="font-kinetic font-bold italic text-2xl text-white mt-0.5 mb-4">Yetkazib Berish Ma'lumotlari</h3>
+
+                <form onsubmit="completeOrder(event)" class="space-y-3.5">
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Ism-sharifingiz *</label>
+                        <input id="cust-name" type="text" required placeholder="Masalan: Jasur Toshmatov"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D10] border border-white/15 focus:border-[#CCFF00] text-sm text-white focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Telefon raqamingiz *</label>
+                        <input id="cust-phone" type="tel" required placeholder="+998 90 123 45 67"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D10] border border-white/15 focus:border-[#CCFF00] text-sm font-mono-sport text-white focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Yetkazib berish usuli</label>
+                        <select id="cust-delivery" onchange="renderCart()"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D10] border border-white/15 focus:border-[#CCFF00] text-sm text-white focus:outline-none">
+                            <option value="Toshkent bo'ylab kuryer (2 soatda)">Toshkent bo'ylab kuryer (2 soatda)</option>
+                            <option value="Viloyatlarga tezkor pochta (1-2 kun)">Viloyatlarga tezkor pochta (1-2 kun)</option>
+                            <option value="Do'kondan olib ketish (Bunyodkor 42)">Do'kondan olib ketish (Bunyodkor 42)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1">Manzil *</label>
+                        <input id="cust-address" type="text" required placeholder="Tuman, ko'cha va uy raqami"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-[#0B0D10] border border-white/15 focus:border-[#CCFF00] text-sm text-white focus:outline-none">
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl btn-lime text-sm mt-2">
+                        Buyurtmani Tasdiqlash va Chek Olish
+                    </button>
+                </form>
+            </div>
+
+            <!-- Step 2: Official Printable Receipt -->
+            <div id="order-receipt-step" class="hidden">
+                <div id="receipt-printable" class="rounded-2xl bg-white text-[#0B0D10] p-6 space-y-4 border-2 border-[#0B0D10]">
+                    <div class="flex items-center justify-between border-b-2 border-dashed border-slate-300 pb-3">
+                        <div>
+                            <div class="font-kinetic font-bold italic text-2xl">APEX SPORT</div>
+                            <div class="text-[10px] uppercase tracking-widest text-slate-600">Rasmiy Buyurtma Kvitsansiyasi</div>
+                        </div>
+                        <div class="text-right font-mono-sport text-xs">
+                            <div class="font-bold" id="rec-id">#APX-2026-4910</div>
+                            <div id="rec-date" class="text-slate-600">11.12.2026</div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5 text-xs">
+                        <div class="flex justify-between"><span class="text-slate-600">Xaridor:</span> <strong id="rec-name">—</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-600">Telefon:</span> <strong id="rec-phone" class="font-mono-sport">—</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-600">Yetkazish:</span> <strong id="rec-delivery">—</strong></div>
+                        <div class="flex justify-between"><span class="text-slate-600">Manzil:</span> <strong id="rec-address">—</strong></div>
+                    </div>
+
+                    <div class="border-t border-b border-slate-300 py-2.5 space-y-1.5 text-xs" id="rec-items-list"></div>
+
+                    <div class="flex justify-between items-center text-base font-bold">
+                        <span>JAMI TO'LANDI:</span>
+                        <span id="rec-total" class="font-mono-sport text-lg">0 so'm</span>
+                    </div>
+
+                    <div class="text-center text-[11px] text-slate-600 pt-2 border-t border-dashed border-slate-300">
+                        ✓ 100% Original Kafolat • Xaridingiz uchun rahmat!
+                    </div>
+                </div>
+
+                <div class="flex gap-3 mt-4">
+                    <button onclick="window.print()" class="flex-1 py-3 rounded-xl bg-[#13171F] border border-white/20 text-white text-xs font-bold">
+                        🖨️ Chekni Chop Etish
+                    </button>
+                    <button onclick="closeCheckoutModal()" class="flex-1 py-3 rounded-xl btn-lime text-xs">
+                        Yopish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <script>
+        /* ==========================================================================
+           1. WEB AUDIO API — OPTIONAL SPORTY UI SOUND EFFECTS (MUTED BY DEFAULT)
+           ========================================================================== */
+        let sfxEnabled = false;
+        let audioCtx = null;
+
+        function playSportSound(type = 'click') {
+            if (!sfxEnabled) return;
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (!audioCtx) return;
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            if (type === 'add') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(420, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(840, audioCtx.currentTime + 0.14);
+                gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.14);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.14);
+            } else {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(680, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.06);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.06);
+            }
+        }
+
+        function toggleSfx() {
+            sfxEnabled = !sfxEnabled;
+            document.getElementById('sfx-icon').textContent = sfxEnabled ? '🔊' : '🔇';
+            document.getElementById('sfx-label').textContent = sfxEnabled ? 'Ovoz: Yoqiq' : "Ovoz: O'chiq";
+            if (sfxEnabled) playSportSound('add');
+            showToast(sfxEnabled ? 'Sport ovoz effektlari yoqildi' : "Ovoz effektlari o'chirildi");
+        }
+
+        /* ==========================================================================
+           2. CUSTOM DYNAMIC VECTOR SVG ARTWORK GENERATOR FOR SPORTS PRODUCTS
+           ========================================================================== */
+        function getProductSVG(svgType, accentColor) {
+            switch (svgType) {
+                case 'shoe':
+                    return `
+                        <svg class="w-44 h-32 mx-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 240 150" fill="none">
+                            <path d="M22 104 C55 106, 110 108, 155 104 C192 100, 215 106, 224 94 C230 85, 218 75, 198 70 C172 64, 150 52, 134 36 C124 26, 114 27, 105 37 C94 49, 76 52, 60 45 C48 40, 38 52, 32 68 C26 84, 14 94, 22 104 Z"
+                                fill="#1F2633" stroke="${accentColor}" stroke-width="2.8"/>
+                            <path d="M18 106 C65 120, 155 122, 225 104 C231 102, 230 95, 221 96 C175 106, 85 107, 22 98 Z" fill="${accentColor}"/>
+                            <path d="M75 84 L125 68 L118 78 L172 72 L115 92 L124 82 Z" fill="#FFFFFF" opacity="0.9"/>
+                            <line x1="104" y1="43" x2="120" y2="50" stroke="${accentColor}" stroke-width="2.5" stroke-linecap="round"/>
+                            <line x1="94" y1="51" x2="110" y2="58" stroke="${accentColor}" stroke-width="2.5" stroke-linecap="round"/>
+                        </svg>`;
+                case 'football':
+                    return `
+                        <svg class="w-36 h-32 mx-auto transition-transform duration-500 group-hover:rotate-12" viewBox="0 0 180 150" fill="none">
+                            <circle cx="90" cy="75" r="54" fill="#F8FAFC" stroke="${accentColor}" stroke-width="3.5"/>
+                            <polygon points="90,54 109,68 102,90 78,90 71,68" fill="#0B0D10"/>
+                            <polygon points="90,22 106,33 98,44 82,44 74,33" fill="${accentColor}"/>
+                            <polygon points="136,56 142,76 128,86 118,72 124,56" fill="#0B0D10"/>
+                            <polygon points="44,56 56,56 62,72 52,86 38,76" fill="#0B0D10"/>
+                            <polygon points="62,118 74,104 90,110 84,126 66,125" fill="${accentColor}"/>
+                            <polygon points="118,118 114,125 96,126 90,110 106,104" fill="#0B0D10"/>
+                            <path d="M90 44 V54 M109 68 L118 72 M71 68 L62 72 M78 90 L74 104 M102 90 L106 104" stroke="#0B0D10" stroke-width="2.5"/>
+                        </svg>`;
+                case 'dumbbell':
+                    return `
+                        <svg class="w-44 h-32 mx-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 240 150" fill="none">
+                            <rect x="65" y="69" width="110" height="12" rx="4" fill="#94A3B8"/>
+                            <!-- Left Plates -->
+                            <rect x="26" y="34" width="14" height="82" rx="5" fill="#1E2533" stroke="${accentColor}" stroke-width="2.5"/>
+                            <rect x="43" y="24" width="18" height="102" rx="6" fill="#0B0D10" stroke="${accentColor}" stroke-width="3"/>
+                            <rect x="64" y="42" width="12" height="66" rx="4" fill="${accentColor}"/>
+                            <!-- Right Plates -->
+                            <rect x="164" y="42" width="12" height="66" rx="4" fill="${accentColor}"/>
+                            <rect x="179" y="24" width="18" height="102" rx="6" fill="#0B0D10" stroke="${accentColor}" stroke-width="3"/>
+                            <rect x="200" y="34" width="14" height="82" rx="5" fill="#1E2533" stroke="${accentColor}" stroke-width="2.5"/>
+                            <!-- Grip Knurling -->
+                            <rect x="96" y="67" width="48" height="16" rx="3" fill="${accentColor}" opacity="0.85"/>
+                        </svg>`;
+                case 'gloves':
+                    return `
+                        <svg class="w-40 h-32 mx-auto transition-transform duration-300 group-hover:-rotate-6" viewBox="0 0 200 150" fill="none">
+                            <path d="M52 46 C52 24, 96 20, 114 36 C128 48, 134 68, 128 88 L122 108 H66 L56 84 C48 70, 52 58, 52 46 Z"
+                                fill="${accentColor}" stroke="#0B0D10" stroke-width="3"/>
+                            <path d="M112 56 C130 56, 138 72, 126 84 C116 92, 102 86, 104 72 Z" fill="#1E2533" stroke="#0B0D10" stroke-width="2.5"/>
+                            <rect x="64" y="104" width="60" height="24" rx="6" fill="#13171F" stroke="${accentColor}" stroke-width="2.5"/>
+                            <text x="94" y="120" fill="#FFFFFF" font-size="10" font-weight="bold" text-anchor="middle">14 OZ PRO</text>
+                        </svg>`;
+                case 'watch':
+                    return `
+                        <svg class="w-36 h-32 mx-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 180 150" fill="none">
+                            <rect x="70" y="12" width="40" height="126" rx="10" fill="#1E2533"/>
+                            <rect x="56" y="34" width="68" height="82" rx="18" fill="#0B0D10" stroke="${accentColor}" stroke-width="3.5"/>
+                            <rect x="63" y="42" width="54" height="66" rx="12" fill="#13171F"/>
+                            <text x="90" y="68" fill="${accentColor}" font-size="15" font-weight="bold" text-anchor="middle" font-family="monospace">09:42</text>
+                            <path d="M68 86 L78 86 L83 76 L90 96 L96 82 L102 86 L112 86" stroke="#FF4D00" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="90" y="102" fill="#94A3B8" font-size="8" text-anchor="middle">148 BPM • GPS</text>
+                        </svg>`;
+                case 'basketball':
+                    return `
+                        <svg class="w-36 h-32 mx-auto transition-transform duration-500 group-hover:rotate-12" viewBox="0 0 180 150" fill="none">
+                            <circle cx="90" cy="75" r="52" fill="${accentColor}" stroke="#0B0D10" stroke-width="3"/>
+                            <path d="M38 75 H142 M90 23 V127" stroke="#0B0D10" stroke-width="3"/>
+                            <path d="M52 38 C74 58, 74 92, 52 112" stroke="#0B0D10" stroke-width="3" fill="none"/>
+                            <path d="M128 38 C106 58, 106 92, 128 112" stroke="#0B0D10" stroke-width="3" fill="none"/>
+                        </svg>`;
+                case 'apparel':
+                    return `
+                        <svg class="w-40 h-32 mx-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 200 150" fill="none">
+                            <path d="M65 26 L84 20 C92 30, 108 30, 116 20 L135 26 L166 52 L148 72 L134 60 V128 H66 V60 L52 72 L34 52 Z"
+                                fill="#1B2230" stroke="${accentColor}" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M66 76 L134 62 V74 L66 88 Z" fill="${accentColor}"/>
+                            <text x="100" y="108" fill="#FFFFFF" font-size="11" font-weight="bold" text-anchor="middle">DRY-PRO</text>
+                        </svg>`;
+                case 'mat':
+                    return `
+                        <svg class="w-44 h-32 mx-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 220 150" fill="none">
+                            <rect x="28" y="46" width="144" height="58" rx="8" fill="${accentColor}" opacity="0.9"/>
+                            <ellipse cx="172" cy="75" rx="18" ry="29" fill="#13171F" stroke="${accentColor}" stroke-width="3"/>
+                            <ellipse cx="172" cy="75" rx="8" ry="14" fill="${accentColor}"/>
+                            <line x1="46" y1="62" x2="142" y2="62" stroke="#0B0D10" stroke-width="2" stroke-dasharray="6 6"/>
+                        </svg>`;
+                case 'goggles':
+                    return `
+                        <svg class="w-44 h-32 mx-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 220 150" fill="none">
+                            <path d="M22 72 Q110 42 198 72" stroke="#64748B" stroke-width="4" fill="none"/>
+                            <rect x="44" y="56" width="56" height="36" rx="16" fill="#0B0D10" stroke="${accentColor}" stroke-width="3.5"/>
+                            <rect x="120" y="56" width="56" height="36" rx="16" fill="#0B0D10" stroke="${accentColor}" stroke-width="3.5"/>
+                            <rect x="51" y="62" width="42" height="24" rx="11" fill="${accentColor}" opacity="0.75"/>
+                            <rect x="127" y="62" width="42" height="24" rx="11" fill="${accentColor}" opacity="0.75"/>
+                            <path d="M100 72 H120" stroke="${accentColor}" stroke-width="4"/>
+                        </svg>`;
+                default: // bag
+                    return `
+                        <svg class="w-44 h-32 mx-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 220 150" fill="none">
+                            <path d="M78 48 V36 C78 26, 142 26, 142 36 V48" stroke="${accentColor}" stroke-width="4" fill="none"/>
+                            <rect x="34" y="48" width="152" height="74" rx="18" fill="#181F2C" stroke="${accentColor}" stroke-width="3"/>
+                            <rect x="64" y="66" width="92" height="38" rx="8" fill="${accentColor}"/>
+                            <text x="110" y="89" fill="#0B0D10" font-size="11" font-weight="bold" text-anchor="middle">APEX 45L</text>
+                        </svg>`;
+            }
+        }
+
+        /* ==========================================================================
+           3. SPORTS GEAR CATALOG DATASET (10+ ITEMS)
+           ========================================================================== */
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Nike ZoomX AeroVolt Pro",
+                brand: "Nike",
+                category: "Yugurish",
+                price: 1290000,
+                oldPrice: 1610000,
+                badge: "-20%",
+                rating: 4.9,
+                reviewsCount: 148,
+                svgType: "shoe",
+                colors: [
+                    { name: "Neon Laym", hex: "#CCFF00" },
+                    { name: "Olovrang", hex: "#FF4D00" },
+                    { name: "Kiber Ko'k", hex: "#00E5FF" }
+                ],
+                sizes: ["39", "40", "41", "42", "43", "44"],
+                specs: { weight: "184 gr", material: "Flyknit + Karbon plastina", level: "Professional", warranty: "1 yil" },
+                desc: "Marafon va tezkor yugurish uchun yaratilgan karbon plastinali super-yengil krossovka. Energiya qaytarish ko'rsatkichi 88%."
+            },
+            {
+                id: 2,
+                name: "Adidas Al-Rihla Pro Match To'pi",
+                brand: "Adidas",
+                category: "Futbol",
+                price: 680000,
+                oldPrice: 800000,
+                badge: "-15%",
+                rating: 4.8,
+                reviewsCount: 94,
+                svgType: "football",
+                colors: [
+                    { name: "Neon Laym", hex: "#CCFF00" },
+                    { name: "Olovrang", hex: "#FF4D00" }
+                ],
+                sizes: ["4-o'lcham", "5-o'lcham (FIFA)"],
+                specs: { weight: "430 gr", material: "Termo-bog'langan Poliuretan", level: "Professional", warranty: "6 oy" },
+                desc: "FIFA Quality Pro sertifikatiga ega choksiz futbol to'pi. Har qanday ob-havoda mukammal aerodinamik trayektoriyani saqlaydi."
+            },
+            {
+                id: 3,
+                name: "Apex Titan 24kg Sozlanuvchi Gantel",
+                brand: "Under Armour",
+                category: "Fitnes & Zal",
+                price: 1450000,
+                oldPrice: 1750000,
+                badge: "XIT",
+                rating: 4.9,
+                reviewsCount: 112,
+                svgType: "dumbbell",
+                colors: [
+                    { name: "Neon Laym", hex: "#CCFF00" },
+                    { name: "Olovrang", hex: "#FF4D00" }
+                ],
+                sizes: ["2.5–24 kg", "5–32 kg"],
+                specs: { weight: "24 kg", material: "Po'lat + Sirpanmas kauchuk", level: "Barcha darajalar", warranty: "2 yil" },
+                desc: "Birgina burash mexanizmi orqali 2.5 kg dan 24 kg gacha 15 xil vazn rejimiga o'tuvchi ixcham zal ganteli."
+            },
+            {
+                id: 4,
+                name: "Everlast PowerLock Pro Boks Qo'lqopi",
+                brand: "Everlast",
+                category: "Boks & Yakkakurash",
+                price: 790000,
+                oldPrice: 950000,
+                badge: "-17%",
+                rating: 4.8,
+                reviewsCount: 76,
+                svgType: "gloves",
+                colors: [
+                    { name: "Olovrang", hex: "#FF4D00" },
+                    { name: "Neon Laym", hex: "#CCFF00" },
+                    { name: "Qizil", hex: "#EF4444" }
+                ],
+                sizes: ["10 oz", "12 oz", "14 oz", "16 oz"],
+                specs: { weight: "14 oz (396 gr)", material: "Tabiiy charm + 4 qatlamli ko'pik", level: "Professional", warranty: "1 yil" },
+                desc: "Bilakni maksimal himoyalovchi anatomik qulf tizimiga ega professional sparring va qop mashqlari qo'lqopi."
+            },
+            {
+                id: 5,
+                name: "Apex Pulse X1 GPS Sport Soati",
+                brand: "Nike",
+                category: "Yugurish",
+                price: 1850000,
+                oldPrice: 2200000,
+                badge: "YANGI",
+                rating: 4.9,
+                reviewsCount: 63,
+                svgType: "watch",
+                colors: [
+                    { name: "Neon Laym", hex: "#CCFF00" },
+                    { name: "Olovrang", hex: "#FF4D00" }
+                ],
+                sizes: ["42 mm", "46 mm"],
+                specs: { weight: "46 gr", material: "Titan korpus + Safir oyna", level: "Professional", warranty: "1 yil" },
+                desc: "Ikki chastotali GPS, 24/7 yurak urishi va VO2 Max tahlili, 14 kungacha batareya quvvati hamda 100m suv o'tkazmaslik."
+            },
+            {
+                id: 6,
+                name: "Wilson Evolution Indoor Basketbol To'pi",
+                brand: "Wilson",
+                category: "Basketbol",
+                price: 620000,
+                oldPrice: null,
+                badge: "TOP",
+                rating: 4.9,
+                reviewsCount: 88,
+                svgType: "basketball",
+                colors: [
+                    { name: "Klassik Olovrang", hex: "#FF4D00" },
+                    { name: "Neon Laym", hex: "#CCFF00" }
+                ],
+                sizes: ["6-o'lcham", "7-o'lcham (NBA)"],
+                specs: { weight: "600 gr", material: "Mikrofiber kompozit charm", level: "Professional", warranty: "1 yil" },
+                desc: "Qo'lga mukammal yopishuvchi namlikni yutuvchi sirt va yumshoq karakasli rasmiy zal basketbol to'pi."
+            },
+            {
+                id: 7,
+                name: "Under Armour HeatGear Kompressiv Forma",
+                brand: "Under Armour",
+                category: "Fitnes & Zal",
+                price: 440000,
+                oldPrice: 520000,
+                badge: "-15%",
+                rating: 4.7,
+                reviewsCount: 105,
+                svgType: "apparel",
+                colors: [
+                    { name: "Neon Laym", hex: "#CCFF00" },
+                    { name: "Olovrang", hex: "#FF4D00" },
+                    { name: "Kiber Ko'k", hex: "#00E5FF" }
+                ],
+                sizes: ["S", "M", "L", "XL", "XXL"],
+                specs: { weight: "145 gr", material: "84% Poliester / 16% Elastan", level: "Havaskor / Pro", warranty: "6 oy" },
+                desc: "Terni bir zumda bug'latib, mushaklarni qo'llab-quvvatlovchi ultra-yengil kompressiv futbolka."
+            },
+            {
+                id: 8,
+                name: "Puma Ultra Grip Crossfit & Yoga Gilamchasi",
+                brand: "Puma",
+                category: "Fitnes & Zal",
+                price: 310000,
+                oldPrice: 380000,
+                badge: "-18%",
+                rating: 4.8,
+                reviewsCount: 54,
+                svgType: "mat",
+                colors: [
+                    { name: "Neon Laym", hex: "#CCFF00" },
+                    { name: "Olovrang", hex: "#FF4D00" }
+                ],
+                sizes: ["183x61 sm (6mm)", "190x80 sm (8mm)"],
+                specs: { weight: "920 gr", material: "Ekologik TPE + Tabiiy kauchuk", level: "Barcha darajalar", warranty: "1 yil" },
+                desc: "Krossfit, plank va yoga mashqlarida polga mahkam yopishuvchi ikki qatlamli amortizatsion gilamcha."
+            },
+            {
+                id: 9,
+                name: "Nike HydroVision Anti-Fog Suzish Ko'zoynagi",
+                brand: "Nike",
+                category: "Suv Sporti",
+                price: 260000,
+                oldPrice: null,
+                badge: "YANGI",
+                rating: 4.7,
+                reviewsCount: 41,
+                svgType: "goggles",
+                colors: [
+                    { name: "Neon Laym", hex: "#CCFF00" },
+                    { name: "Kiber Ko'k", hex: "#00E5FF" }
+                ],
+                sizes: ["Standart (Sozlanuvchi)"],
+                specs: { weight: "58 gr", material: "Polikarbonat linza + Gipoallergen silikon", level: "Havaskor / Pro", warranty: "6 oy" },
+                desc: "180° keng ko'rish burchagi, tumanlanishga qarshi Anti-Fog qoplama va UV quyosh himoyasiga ega suzish ko'zoynagi."
+            },
+            {
+                id: 10,
+                name: "Puma Pro-Gym 45L Termo Sport Sumkasi",
+                brand: "Puma",
+                category: "Futbol",
+                price: 490000,
+                oldPrice: 590000,
+                badge: "-17%",
+                rating: 4.8,
+                reviewsCount: 79,
+                svgType: "bag",
+                colors: [
+                    { name: "Neon Laym", hex: "#CCFF00" },
+                    { name: "Olovrang", hex: "#FF4D00" }
+                ],
+                sizes: ["45 Litr"],
+                specs: { weight: "680 gr", material: "Suv o'tkazmas Ripstop 900D", level: "Barcha darajalar", warranty: "1 yil" },
+                desc: "Krossovkalar uchun alohida shamollatiladigan bo'lma va termo-suv idish cho'ntagiga ega mustahkam sport sumkasi."
+            }
+        ];
+
+        /* ==========================================================================
+           4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+           ========================================================================== */
+        let selectedCategory = 'Barchasi';
+        let selectedColors = {}; // productId -> colorIndex
+        let selectedSizes = {};  // productId -> sizeString
+        let favorites = JSON.parse(localStorage.getItem('apex_sport_favs') || '[]');
+        let compareIds = JSON.parse(localStorage.getItem('apex_sport_compare') || '[1, 2]');
+        let cart = JSON.parse(localStorage.getItem('apex_sport_cart') || '[]');
+        let activePromo = null; // { code: 'APEX20', discount: 0.20 }
+        let kitLevel = 'Havaskor';
+        let currentRecommendedKit = [];
+
+        PRODUCTS.forEach(p => {
+            selectedColors[p.id] = 0;
+            selectedSizes[p.id] = p.sizes[0];
+        });
+
+        function formatUZS(num) {
+            return Math.round(num).toLocaleString('ru-RU') + " so'm";
+        }
+
+        function saveState() {
+            localStorage.setItem('apex_sport_favs', JSON.stringify(favorites));
+            localStorage.setItem('apex_sport_compare', JSON.stringify(compareIds));
+            localStorage.setItem('apex_sport_cart', JSON.stringify(cart));
+            updateTopBadges();
+        }
+
+        function updateTopBadges() {
+            document.getElementById('fav-badge').textContent = favorites.length;
+            document.getElementById('compare-badge').textContent = compareIds.length;
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalQty;
+        }
+
+        /* ==========================================================================
+           5. CATALOG FILTERING, SWATCHES, SIZES & CARD RENDERING
+           ========================================================================== */
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-cat') === cat);
+            });
+            playSportSound('click');
+            filterProducts();
+        }
+
+        function syncMobileSearch(val) {
+            document.getElementById('global-search').value = val;
+            filterProducts();
+        }
+
+        function resetAllFilters() {
+            selectedCategory = 'Barchasi';
+            document.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.classList.toggle('active', btn.getAttribute('data-cat') === 'Barchasi');
+            });
+            document.getElementById('global-search').value = '';
+            const mob = document.getElementById('mobile-search');
+            if (mob) mob.value = '';
+            document.getElementById('brand-filter').value = 'all';
+            document.getElementById('price-slider').value = 2500000;
+            document.getElementById('sort-filter').value = 'popular';
+            playSportSound('click');
+            filterProducts();
+            showToast('Barcha filtrlar tiklandi');
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('global-search').value.toLowerCase().trim();
+            const brand = document.getElementById('brand-filter').value;
+            const maxPrice = Number(document.getElementById('price-slider').value);
+            const sort = document.getElementById('sort-filter').value;
+
+            document.getElementById('price-slider-val').textContent = formatUZS(maxPrice);
+
+            let list = PRODUCTS.filter(p => {
+                if (selectedCategory !== 'Barchasi' && p.category !== selectedCategory) return false;
+                if (brand !== 'all' && p.brand !== brand) return false;
+                if (p.price > maxPrice) return false;
+                if (query && !p.name.toLowerCase().includes(query) && !p.brand.toLowerCase().includes(query) && !p.category.toLowerCase().includes(query)) {
+                    return false;
+                }
+                return true;
+            });
+
+            if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+            else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+            else if (sort === 'rating') list.sort((a, b) => b.rating - a.rating);
+
+            renderProductsGrid(list);
+        }
+
+        function changeProductColor(productId, colorIdx) {
+            selectedColors[productId] = colorIdx;
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            const svgWrap = document.getElementById(`svg-wrap-${productId}`);
+            if (svgWrap) {
+                svgWrap.innerHTML = getProductSVG(product.svgType, product.colors[colorIdx].hex);
+            }
+            // Update active ring on color dots
+            product.colors.forEach((_, i) => {
+                const dot = document.getElementById(`swatch-${productId}-${i}`);
+                if (dot) {
+                    dot.classList.toggle('ring-2', i === colorIdx);
+                    dot.classList.toggle('ring-white', i === colorIdx);
+                    dot.classList.toggle('scale-110', i === colorIdx);
+                }
+            });
+            playSportSound('click');
+        }
+
+        function changeProductSize(productId, sizeVal) {
+            selectedSizes[productId] = sizeVal;
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+            product.sizes.forEach((sz, idx) => {
+                const pill = document.getElementById(`size-${productId}-${idx}`);
+                if (pill) {
+                    pill.classList.toggle('active', sz === sizeVal);
+                }
+            });
+            playSportSound('click');
+        }
+
+        function renderProductsGrid(list) {
+            const grid = document.getElementById('products-grid');
+            document.getElementById('catalog-count').textContent = `(${list.length} ta)`;
+
+            if (list.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full metallic-card rounded-3xl p-10 text-center space-y-3">
+                        <div class="text-4xl">⚡</div>
+                        <h3 class="font-kinetic font-bold text-2xl text-white">Tanlangan filtr bo'yicha jihoz topilmadi</h3>
+                        <p class="text-xs text-slate-400">Narx chegarasini oshiring yoki boshqa sport toifasini tanlang.</p>
+                        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl btn-lime text-xs">Barcha Jihozlarni Ko'rsatish</button>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = list.map(p => {
+                const cIdx = selectedColors[p.id] || 0;
+                const activeHex = p.colors[cIdx].hex;
+                const activeSize = selectedSizes[p.id] || p.sizes[0];
+                const isFav = favorites.includes(p.id);
+                const isComp = compareIds.includes(p.id);
+
+                return `
+                    <article class="metallic-card rounded-2xl p-4 flex flex-col justify-between group animate-pop">
+                        <div>
+                            <!-- Top Badges & Action Icons -->
+                            <div class="flex items-center justify-between gap-2 mb-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-[#FF4D00] text-white font-kinetic font-bold text-[11px]">
+                                    ${p.badge}
+                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <button onclick="toggleCompare(${p.id})" title="Taqqoslashga qo'shish"
+                                        class="w-7 h-7 rounded-lg flex items-center justify-center text-xs transition ${isComp ? 'bg-[#CCFF00] text-[#0B0D10] font-bold' : 'bg-[#0B0D10] text-slate-300 hover:text-[#CCFF00]'}">
+                                        ⚖️
+                                    </button>
+                                    <button onclick="toggleFavorite(${p.id})" title="Sevimlilarga"
+                                        class="w-7 h-7 rounded-lg bg-[#0B0D10] flex items-center justify-center text-sm transition ${isFav ? 'text-rose-500' : 'text-slate-400 hover:text-rose-400'}">
+                                        ${isFav ? '♥' : '♡'}
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Interactive Vector SVG Visual Stage -->
+                            <div onclick="openQuickView(${p.id})" id="svg-wrap-${p.id}"
+                                class="h-36 rounded-xl bg-[#0B0D10]/90 border border-white/5 flex items-center justify-center cursor-pointer relative overflow-hidden my-2">
+                                ${getProductSVG(p.svgType, activeHex)}
+                            </div>
+
+                            <!-- Color Swatches & Rating -->
+                            <div class="flex items-center justify-between my-2.5">
+                                <div class="flex items-center gap-1.5">
+                                    ${p.colors.map((col, idx) => `
+                                        <button id="swatch-${p.id}-${idx}" onclick="changeProductColor(${p.id}, ${idx})" title="${col.name}"
+                                            style="background-color: ${col.hex}"
+                                            class="w-4 h-4 rounded-full transition ${idx === cIdx ? 'ring-2 ring-white scale-110' : 'opacity-75 hover:opacity-100'}"></button>
+                                    `).join('')}
+                                </div>
+                                <div class="text-xs font-mono-sport text-amber-400">
+                                    ★ ${p.rating} <span class="text-slate-500">(${p.reviewsCount})</span>
+                                </div>
+                            </div>
+
+                            <!-- Brand & Title -->
+                            <div class="text-[11px] font-bold uppercase tracking-wider text-[#CCFF00]">${p.brand} • ${p.category}</div>
+                            <h3 onclick="openQuickView(${p.id})" class="font-kinetic font-bold text-lg text-white hover:text-[#CCFF00] cursor-pointer leading-snug mt-0.5">
+                                ${p.name}
+                            </h3>
+
+                            <!-- Quick Size Pills -->
+                            <div class="flex flex-wrap gap-1 my-2.5">
+                                ${p.sizes.slice(0, 4).map((sz, idx) => `
+                                    <button id="size-${p.id}-${idx}" onclick="changeProductSize(${p.id}, '${sz}')"
+                                        class="size-pill px-2 py-0.5 rounded bg-[#0B0D10] border border-white/10 text-[10px] font-mono-sport text-slate-300 transition ${sz === activeSize ? 'active' : ''}">
+                                        ${sz}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Price & Action Buttons -->
+                        <div class="pt-2 border-t border-white/10">
+                            <div class="flex items-baseline gap-2 mb-2.5">
+                                <span class="font-mono-sport font-bold text-base text-[#CCFF00]">${formatUZS(p.price)}</span>
+                                ${p.oldPrice ? `<span class="font-mono-sport text-xs text-slate-500 line-through">${formatUZS(p.oldPrice)}</span>` : ''}
+                            </div>
+
+                            <div class="flex gap-2">
+                                <button onclick="openQuickView(${p.id})"
+                                    class="px-3 py-2 rounded-xl bg-[#0B0D10] hover:bg-white/10 border border-white/10 text-xs font-semibold text-slate-200 transition">
+                                    Tez ko'rish
+                                </button>
+                                <button onclick="addToCart(${p.id})"
+                                    class="flex-1 py-2 rounded-xl btn-lime text-xs">
+                                    + Savatga
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        /* ==========================================================================
+           6. AI / SMART GEAR & SIZE CONFIGURATOR
+           ========================================================================== */
+        function setKitLevel(lvl, btn) {
+            kitLevel = lvl;
+            document.querySelectorAll('.kit-lvl-btn').forEach(b => {
+                b.className = 'kit-lvl-btn py-2 rounded-xl bg-[#13171F] border border-white/10 text-xs font-semibold text-slate-300';
+            });
+            btn.className = 'kit-lvl-btn active py-2 rounded-xl bg-[#CCFF00] text-[#0B0D10] font-bold text-xs';
+            document.getElementById('kit-level-badge').textContent = `${lvl} Daraja`;
+            playSportSound('click');
+            generateSmartKit();
+        }
+
+        function generateSmartKit() {
+            const sport = document.getElementById('kit-sport').value;
+            const footCm = parseFloat(document.getElementById('kit-foot').value) || 26.5;
+            const heightCm = parseFloat(document.getElementById('kit-height').value) || 178;
+            const weightKg = parseFloat(document.getElementById('kit-weight').value) || 75;
+
+            // Calculate EU & US Shoe Size from foot cm
+            const euSize = Math.min(46, Math.max(36, Math.round((footCm + 1.5) * 1.5)));
+            const usSize = (euSize - 33).toFixed(1).replace('.0', '');
+
+            // Calculate Apparel Size from height & weight
+            let clothSize = 'M';
+            if (weightKg < 60 && heightCm < 170) clothSize = 'S';
+            else if (weightKg <= 76 && heightCm <= 180) clothSize = 'M';
+            else if (weightKg <= 90 && heightCm <= 188) clothSize = 'L';
+            else if (weightKg <= 105) clothSize = 'XL';
+            else clothSize = 'XXL';
+
+            document.getElementById('kit-calculated-sizes').textContent =
+                `Oyoq kiyim: ${euSize} EU (${usSize} US) • Kiyim: ${clothSize}`;
+
+            // Select 3 tailored products for the chosen sport
+            let kitPool = PRODUCTS.filter(p => p.category === sport);
+            const extras = PRODUCTS.filter(p => p.category !== sport);
+            while (kitPool.length < 3 && extras.length > 0) {
+                kitPool.push(extras.shift());
+            }
+            currentRecommendedKit = kitPool.slice(0, 3);
+
+            const container = document.getElementById('kit-recommended-items');
+            let rawSum = 0;
+
+            container.innerHTML = currentRecommendedKit.map(item => {
+                rawSum += item.price;
+                return `
+                    <div class="p-3 rounded-xl bg-[#13171F] border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="h-20 flex items-center justify-center">${getProductSVG(item.svgType, item.colors[0].hex)}</div>
+                            <div class="text-[10px] text-[#CCFF00] font-bold uppercase mt-1">${item.brand}</div>
+                            <div class="font-kinetic font-bold text-xs text-white line-clamp-1">${item.name}</div>
+                        </div>
+                        <div class="font-mono-sport text-xs text-slate-300 mt-1.5">${formatUZS(item.price)}</div>
+                    </div>
+                `;
+            }).join('');
+
+            const discountedSum = Math.round(rawSum * 0.9);
+            document.getElementById('kit-total-price').textContent = formatUZS(discountedSum);
+        }
+
+        function addRecommendedKitToCart() {
+            currentRecommendedKit.forEach(item => {
+                addToCart(item.id, false);
+            });
+            playSportSound('add');
+            openCartDrawer();
+            showToast("3 ta mahsulotdan iborat Pro To'plam savatga qo'shildi!");
+        }
+
+        /* ==========================================================================
+           7. QUICK-VIEW, COMPARISON & FAVORITES MODALS
+           ========================================================================== */
+        function openQuickView(id) {
+            const p = PRODUCTS.find(x => x.id === id);
+            if (!p) return;
+            const cIdx = selectedColors[p.id] || 0;
+            const activeSize = selectedSizes[p.id] || p.sizes[0];
+
+            document.getElementById('quick-view-body').innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                    <div class="md:col-span-5 bg-[#0B0D10] rounded-2xl p-6 border border-white/10 flex flex-col items-center justify-center">
+                        <div id="qv-svg-stage" class="w-full py-4">${getProductSVG(p.svgType, p.colors[cIdx].hex)}</div>
+                        <div class="flex gap-2 mt-3">
+                            ${p.colors.map((col, idx) => `
+                                <button onclick="changeProductColor(${p.id}, ${idx}); document.getElementById('qv-svg-stage').innerHTML = getProductSVG('${p.svgType}', '${col.hex}');"
+                                    style="background-color:${col.hex}"
+                                    class="w-6 h-6 rounded-full border-2 border-white/40 hover:scale-110 transition" title="${col.name}"></button>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-7 space-y-4">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded bg-[#CCFF00] text-[#0B0D10] font-kinetic font-bold text-xs">${p.brand} • ${p.category}</span>
+                            <h2 class="font-kinetic font-bold italic text-2xl sm:text-3xl text-white mt-2">${p.name}</h2>
+                            <div class="flex items-center gap-3 mt-1">
+                                <span class="font-mono-sport font-bold text-xl text-[#CCFF00]">${formatUZS(p.price)}</span>
+                                <span class="text-xs text-amber-400 font-mono-sport">★ ${p.rating} (${p.reviewsCount} ta sharh)</span>
+                            </div>
+                        </div>
+
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${p.desc}</p>
+
+                        <!-- Tech Specs Grid -->
+                        <div class="grid grid-cols-2 gap-2 text-xs bg-[#0B0D10] p-3.5 rounded-xl border border-white/10">
+                            <div><span class="text-slate-400">Vazni:</span> <strong class="text-white font-mono-sport">${p.specs.weight}</strong></div>
+                            <div><span class="text-slate-400">Daraja:</span> <strong class="text-[#CCFF00]">${p.specs.level}</strong></div>
+                            <div><span class="text-slate-400">Material:</span> <strong class="text-white">${p.specs.material}</strong></div>
+                            <div><span class="text-slate-400">Kafolat:</span> <strong class="text-emerald-400">${p.specs.warranty}</strong></div>
+                        </div>
+
+                        <!-- Size Selector -->
+                        <div>
+                            <div class="text-xs text-slate-400 mb-1.5">O'lchamni tanlang:</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${p.sizes.map(sz => `
+                                    <button onclick="changeProductSize(${p.id}, '${sz}'); openQuickView(${p.id});"
+                                        class="px-3 py-1.5 rounded-lg border text-xs font-mono-sport transition ${sz === activeSize ? 'bg-[#FF4D00] border-[#FF4D00] text-white font-bold' : 'bg-[#0B0D10] border-white/15 text-slate-300'}">
+                                        ${sz}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="flex gap-3 pt-2">
+                            <button onclick="addToCart(${p.id}); closeQuickView();" class="flex-1 py-3 rounded-xl btn-lime text-xs sm:text-sm">
+                                🛒 Savatga Qo'shish
+                            </button>
+                            <button onclick="toggleCompare(${p.id})" class="px-4 py-3 rounded-xl bg-[#0B0D10] border border-white/15 hover:border-[#FF4D00] text-xs font-bold text-white">
+                                ⚖️ Taqqoslash
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            playSportSound('click');
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quick-view-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleFavorite(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(x => x !== id);
+                showToast("Sevimlilardan olib tashlandi");
+            } else {
+                favorites.push(id);
+                showToast("Sevimlilarga qo'shildi ♥");
+            }
+            saveState();
+            filterProducts();
+        }
+
+        function openFavoritesModal() {
+            const list = favorites.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+            const wrap = document.getElementById('favorites-list-wrap');
+            if (list.length === 0) {
+                wrap.innerHTML = `<div class="text-center py-8 text-sm text-slate-400">Sevimli mahsulotlar ro'yxati bo'sh.</div>`;
+            } else {
+                wrap.innerHTML = list.map(p => `
+                    <div class="p-3 rounded-xl bg-[#0B0D10] border border-white/10 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-14 h-12 shrink-0">${getProductSVG(p.svgType, p.colors[0].hex)}</div>
+                            <div>
+                                <div class="font-kinetic font-bold text-sm text-white">${p.name}</div>
+                                <div class="font-mono-sport text-xs text-[#CCFF00]">${formatUZS(p.price)}</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="addToCart(${p.id}); closeFavoritesModal();" class="px-3 py-1.5 rounded-lg btn-lime text-xs">+ Savatga</button>
+                            <button onclick="toggleFavorite(${p.id}); openFavoritesModal();" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-400 text-xs">✕</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            const modal = document.getElementById('favorites-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFavoritesModal() {
+            const modal = document.getElementById('favorites-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function toggleCompare(id) {
+            if (compareIds.includes(id)) {
+                compareIds = compareIds.filter(x => x !== id);
+                showToast("Taqqoslashdan chiqarildi");
+            } else {
+                if (compareIds.length >= 3) compareIds.shift();
+                compareIds.push(id);
+                showToast("Taqqoslash ro'yxatiga qo'shildi ⚖️");
+            }
+            saveState();
+            filterProducts();
+        }
+
+        function clearCompare() {
+            compareIds = [];
+            saveState();
+            filterProducts();
+            openCompareModal();
+        }
+
+        function openCompareModal() {
+            const items = compareIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
+            const wrap = document.getElementById('compare-table-wrap');
+
+            if (items.length === 0) {
+                wrap.innerHTML = `<div class="text-center py-10 text-sm text-slate-400">Taqqoslash uchun mahsulot kartochkasidagi ⚖️ tugmasini bosing (3 tagacha).</div>`;
+            } else {
+                wrap.innerHTML = `
+                    <table class="w-full text-left border-collapse text-xs min-w-[540px]">
+                        <thead>
+                            <tr class="border-b border-white/10">
+                                <th class="p-3 text-slate-400">Parametrlar</th>
+                                ${items.map(p => `
+                                    <th class="p-3">
+                                        <div class="h-20">${getProductSVG(p.svgType, p.colors[0].hex)}</div>
+                                        <div class="font-kinetic font-bold text-sm text-white mt-1">${p.name}</div>
+                                    </th>
+                                `).join('')}
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/10">
+                            <tr>
+                                <td class="p-3 text-slate-400">Narxi</td>
+                                ${items.map(p => `<td class="p-3 font-mono-sport font-bold text-[#CCFF00]">${formatUZS(p.price)}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 text-slate-400">Brend / Toifa</td>
+                                ${items.map(p => `<td class="p-3 text-white">${p.brand} (${p.category})</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 text-slate-400">Vazni</td>
+                                ${items.map(p => `<td class="p-3 font-mono-sport text-white">${p.specs.weight}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 text-slate-400">Material</td>
+                                ${items.map(p => `<td class="p-3 text-slate-300">${p.specs.material}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 text-slate-400">Reyting</td>
+                                ${items.map(p => `<td class="p-3 font-mono-sport text-amber-400">★ ${p.rating}</td>`).join('')}
+                            </tr>
+                            <tr>
+                                <td class="p-3 text-slate-400">Savat</td>
+                                ${items.map(p => `<td class="p-3"><button onclick="addToCart(${p.id}); closeCompareModal();" class="px-3 py-1.5 rounded-lg btn-lime text-xs">+ Savatga</button></td>`).join('')}
+                            </tr>
+                        </tbody>
+                    </table>
+                `;
+            }
+
+            const modal = document.getElementById('compare-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCompareModal() {
+            const modal = document.getElementById('compare-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* ==========================================================================
+           8. SHOPPING CART, PROMO CODES & CHECKOUT RECEIPT FLOW
+           ========================================================================== */
+        function addToCart(productId, notify = true) {
+            const p = PRODUCTS.find(x => x.id === productId);
+            if (!p) return;
+            const cIdx = selectedColors[p.id] || 0;
+            const colorObj = p.colors[cIdx];
+            const size = selectedSizes[p.id] || p.sizes[0];
+
+            const existing = cart.find(item => item.id === p.id && item.size === size && item.colorName === colorObj.name);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: p.id,
+                    name: p.name,
+                    price: p.price,
+                    svgType: p.svgType,
+                    colorName: colorObj.name,
+                    colorHex: colorObj.hex,
+                    size: size,
+                    qty: 1
+                });
+            }
+
+            saveState();
+            renderCart();
+            if (notify) {
+                playSportSound('add');
+                showToast(`"${p.name}" savatga qo'shildi!`);
+            }
+        }
+
+        function updateCartQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveState();
+            renderCart();
+            playSportSound('click');
+        }
+
+        function applyPromoCode() {
+            const code = document.getElementById('promo-input').value.trim().toUpperCase();
+            if (code === 'APEX20') {
+                activePromo = { code: 'APEX20', discount: 0.20 };
+                playSportSound('add');
+                showToast('APEX20 promokodi qo‘llandi (-20% chegirma)!');
+            } else if (code === 'SPORT10') {
+                activePromo = { code: 'SPORT10', discount: 0.10 };
+                playSportSound('add');
+                showToast('SPORT10 promokodi qo‘llandi (-10% chegirma)!');
+            } else {
+                activePromo = null;
+                showToast("Noto'g'ri promokod. APEX20 yoki SPORT10 ni sinab ko'ring.");
+            }
+            renderCart();
+        }
+
+        function getCartFinancials() {
+            const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const discountAmount = activePromo ? Math.round(subtotal * activePromo.discount) : 0;
+            const afterDiscount = subtotal - discountAmount;
+            const deliverySelect = document.getElementById('cust-delivery');
+            const isPickup = deliverySelect && deliverySelect.value.includes("Do'kondan");
+            const deliveryFee = (afterDiscount >= 500000 || afterDiscount === 0 || isPickup) ? 0 : 35000;
+            const finalTotal = afterDiscount + deliveryFee;
+            return { subtotal, discountAmount, deliveryFee, finalTotal };
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16 space-y-2 text-slate-400">
+                        <div class="text-4xl">🛒</div>
+                        <div class="font-kinetic font-bold text-base text-white">Savatingiz hozircha bo'sh</div>
+                        <div class="text-xs">Katalogdan sport jihozlarini tanlang</div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="p-3 rounded-2xl bg-[#0B0D10] border border-white/10 flex items-center gap-3">
+                        <div class="w-16 h-14 shrink-0">${getProductSVG(item.svgType, item.colorHex)}</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="font-kinetic font-bold text-xs sm:text-sm text-white truncate">${item.name}</div>
+                            <div class="text-[11px] text-slate-400">${item.colorName} • O'lcham: <span class="text-[#CCFF00]">${item.size}</span></div>
+                            <div class="font-mono-sport font-bold text-xs text-[#CCFF00] mt-0.5">${formatUZS(item.price * item.qty)}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-[#13171F] rounded-lg p-1 border border-white/10">
+                            <button onclick="updateCartQty(${idx}, -1)" class="w-6 h-6 rounded bg-[#0B0D10] text-white font-bold text-xs">−</button>
+                            <span class="font-mono-sport text-xs px-1">${item.qty}</span>
+                            <button onclick="updateCartQty(${idx}, 1)" class="w-6 h-6 rounded bg-[#CCFF00] text-[#0B0D10] font-bold text-xs">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const { subtotal, discountAmount, deliveryFee, finalTotal } = getCartFinancials();
+            document.getElementById('cart-subtotal').textContent = formatUZS(subtotal);
+
+            const discRow = document.getElementById('cart-discount-row');
+            if (discountAmount > 0 && activePromo) {
+                discRow.classList.remove('hidden');
+                discRow.classList.add('flex');
+                document.getElementById('applied-promo-tag').textContent = activePromo.code;
+                document.getElementById('cart-discount-amount').textContent = '-' + formatUZS(discountAmount);
+            } else {
+                discRow.classList.add('hidden');
+                discRow.classList.remove('flex');
+            }
+
+            document.getElementById('cart-delivery-fee').textContent = deliveryFee === 0 ? 'Bepul' : formatUZS(deliveryFee);
+            document.getElementById('cart-final-total').textContent = formatUZS(finalTotal);
+        }
+
+        function openCartDrawer() {
+            renderCart();
+            document.getElementById('cart-backdrop').classList.remove('hidden');
+            document.getElementById('cart-drawer').classList.remove('translate-x-full');
+        }
+
+        function closeCartDrawer() {
+            document.getElementById('cart-backdrop').classList.add('hidden');
+            document.getElementById('cart-drawer').classList.add('translate-x-full');
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showToast("Avval savatga kamida 1 ta mahsulot qo'shing!");
+                return;
+            }
+            closeCartDrawer();
+            document.getElementById('order-form-step').classList.remove('hidden');
+            document.getElementById('order-receipt-step').classList.add('hidden');
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function completeOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const delivery = document.getElementById('cust-delivery').value;
+            const address = document.getElementById('cust-address').value.trim();
+            const { finalTotal } = getCartFinancials();
+
+            document.getElementById('rec-id').textContent = '#APX-2026-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('rec-date').textContent = new Date().toLocaleDateString('uz-UZ');
+            document.getElementById('rec-name').textContent = name;
+            document.getElementById('rec-phone').textContent = phone;
+            document.getElementById('rec-delivery').textContent = delivery;
+            document.getElementById('rec-address').textContent = address;
+
+            document.getElementById('rec-items-list').innerHTML = cart.map(item => `
+                <div class="flex justify-between">
+                    <span>${item.name} (${item.size}, x${item.qty})</span>
+                    <strong class="font-mono-sport">${formatUZS(item.price * item.qty)}</strong>
+                </div>
+            `).join('');
+
+            document.getElementById('rec-total').textContent = formatUZS(finalTotal);
+
+            document.getElementById('order-form-step').classList.add('hidden');
+            document.getElementById('order-receipt-step').classList.remove('hidden');
+
+            cart = [];
+            saveState();
+            renderCart();
+            playSportSound('add');
+            showToast('Buyurtmangiz muvaffaqiyatli qabul qilindi!');
+        }
+
+        /* ==========================================================================
+           9. ATHLETE HYDRATION, PROTEIN & CALORIE CALCULATOR
+           ========================================================================== */
+        function calculateAthleteBalance() {
+            const weight = Number(document.getElementById('bio-weight').value);
+            const mins = Number(document.getElementById('bio-mins').value);
+            const proteinFactor = Number(document.getElementById('bio-goal').value);
+
+            document.getElementById('bio-weight-val').textContent = `${weight} kg`;
+            document.getElementById('bio-mins-val').textContent = `${mins} daqiqa`;
+
+            const waterLiters = ((weight * 0.033) + (mins / 60) * 0.65).toFixed(1);
+            const proteinGrams = Math.round(weight * proteinFactor);
+            const burnedKcal = Math.round((weight * 0.12) * mins);
+
+            document.getElementById('res-water').textContent = `${waterLiters} Litr`;
+            document.getElementById('res-protein').textContent = `${proteinGrams} gr`;
+            document.getElementById('res-calories').textContent = `${burnedKcal} kkal`;
+        }
+
+        /* ==========================================================================
+           10. TOAST NOTIFICATIONS & INITIALIZATION
+           ========================================================================== */
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'px-4 py-2.5 rounded-xl bg-[#13171F] border border-[#CCFF00]/50 text-xs text-white shadow-2xl flex items-center gap-2 animate-pop';
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#CCFF00]"></span><span>${msg}</span>`;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateTopBadges();
+            filterProducts();
+            generateSmartKit();
+            calculateAthleteBalance();
+        });
+    </script>
+</body>
+</html>
